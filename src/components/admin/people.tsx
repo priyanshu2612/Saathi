@@ -282,17 +282,20 @@ function welcomeMessage(name: string, code: string) {
   return [
     `Hi ${first}, shortlist hone ke baad Sukoon family mein aapka swagat hai! 🎉`,
     "",
-    `Aapka login access code hai: ${code}`,
-    "Apne phone number aur is code se yahan login kijiye: trysukoon.co/saathi",
+    "App 6 Dec, Sunday dopahar 3 baje se start hoga.",
     "",
-    "Shuru karne ke liye kuch tips:",
-    "• Zyada se zyada online rahiye. Jitna zyada online rahenge, utne zyada log aap tak pahunchenge aur utni zyada kamayi hogi.",
-    "• Mann se baat kijiye aur pehle dhyaan se suniye. Shaant, patient aur respectful rahiye.",
-    "• Logon ko motivate kijiye. Jo bhi situation ho, unhe feel karaiye ki unhe suna ja raha hai aur unka confidence badhaiye.",
+    `Aapka login access code: ${code}`,
+    "Phone number aur is code se login kijiye: trysukoon.co/saathi",
     "",
+    "Tips:",
+    "• Zyada se zyada online rahiye",
+    "• Care se baat kijiye aur pehle dhyaan se suniye",
+    "• Logon ko motivate kijiye aur unka confidence badhaiye",
+    "",
+    "Shuru mein users thode kam ho sakte hain, par kuch dino mein achhe users aane lagenge.",
     "Aap ek hafte mein 10,000 rupaye tak kama sakte hain! 💰",
     "",
-    "Koi bhi help chahiye ho toh yahin message kijiye. Welcome to Sukoon! 🙏",
+    "Help chahiye toh yahin message kijiye. Welcome to Sukoon! 🙏",
   ].join("\n");
 }
 
