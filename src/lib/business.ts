@@ -24,4 +24,4 @@ export const PAYOUT_DAYS = 3;
 export const DAILY_ONLINE_TARGET_SECONDS = 2 * 60 * 60;
 
 /** While true, every Saathi screen is replaced by a "app is down" notice and Saathis can't go online. */
-export const SAATHI_APP_DOWN = true;
+export const SAATHI_APP_DOWN = false;
