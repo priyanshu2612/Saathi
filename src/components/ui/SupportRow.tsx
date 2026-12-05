@@ -18,7 +18,7 @@ export default function SupportRow() {
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-[14px] font-semibold text-dusk-900">Support: {number}</span>
-        <span className="block text-[12px] text-dusk-400">WhatsApp only · tap to message</span>
+        <span className="block text-[12px] text-dusk-400">Reachable on WhatsApp only · tap to message</span>
       </span>
     </a>
   );

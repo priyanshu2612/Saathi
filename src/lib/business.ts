@@ -6,7 +6,7 @@ export const BUSINESS = {
   phone: "+91 70312 70249",
   address: "Near PHC, Station Road, Ukhra, Paschim Bardhaman, West Bengal",
   // WhatsApp-only support line (no calls).
-  supportWhatsapp: "7031270249",
+  supportWhatsapp: "9217633845",
   updated: "2 November 2026",
 };
 
