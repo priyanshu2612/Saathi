@@ -7,6 +7,7 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
 import { handleCors, json } from "../_shared/cors.ts";
+import { publishSaathiPhotos } from "../_shared/photos.ts";
 
 Deno.serve(async (req) => {
   const preflight = handleCors(req);
@@ -43,6 +44,8 @@ Deno.serve(async (req) => {
       .select("display_name")
       .eq("id", invite.claimed_by_user_id)
       .maybeSingle();
+    // Photos that weren't ready at first sign-in get published now.
+    await publishSaathiPhotos(supabase, invite.claimed_by_user_id, invite.phone).catch(() => 0);
     return json({ userId: invite.claimed_by_user_id, name: prof?.display_name ?? invite.prefill_name ?? null });
   }
 
@@ -102,6 +105,7 @@ Deno.serve(async (req) => {
   });
 
   await supabase.from("wallets").insert({ user_id: userId, coin_balance: 0 });
+  await publishSaathiPhotos(supabase, userId, invite.phone).catch(() => 0);
 
   await supabase
     .from("mentor_invites")
