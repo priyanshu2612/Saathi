@@ -78,7 +78,17 @@ Deno.serve(async (req) => {
     display_name: invite.prefill_name ?? "New mentor",
   });
 
+  // Only people who applied (and were shortlisted) show up to Seekers.
+  const phone10 = (invite.phone ?? "").replace(/\D/g, "").slice(-10);
+  const { count: applied } = phone10
+    ? await supabase
+        .from("saathi_applications")
+        .select("id", { count: "exact", head: true })
+        .like("phone", `%${phone10}`)
+    : { count: 0 };
+
   await supabase.from("mentor_profiles").insert({
+    is_listed: (applied ?? 0) > 0,
     user_id: userId,
     bio: invite.prefill_bio ?? "",
     tags: invite.prefill_tags ?? [],
