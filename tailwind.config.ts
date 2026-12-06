@@ -88,6 +88,14 @@ const config: Config = {
           "0%": { opacity: "0", transform: "translateY(4px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
+        marqueeLeft: {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-50%)" },
+        },
+        marqueeRight: {
+          "0%": { transform: "translateX(-50%)" },
+          "100%": { transform: "translateX(0)" },
+        },
         confetti: {
           "0%": { transform: "translate3d(0,0,0) rotate(0deg)", opacity: "1" },
           "100%": { transform: "translate3d(var(--drift),520px,0) rotate(540deg)", opacity: "0" },
@@ -119,6 +127,8 @@ const config: Config = {
         pulseSage: "pulseSage 2.4s ease-in-out infinite",
         approach: "approach 1.8s ease-in-out infinite",
         giftPop: "giftPop 3.2s ease-out forwards",
+        marqueeLeft: "marqueeLeft 40s linear infinite",
+        marqueeRight: "marqueeRight 40s linear infinite",
         confetti: "confetti 2.4s ease-in forwards",
         popIn: "popIn 0.45s cubic-bezier(0.34,1.56,0.64,1)",
         wiggle: "wiggle 1.4s ease-in-out infinite",
