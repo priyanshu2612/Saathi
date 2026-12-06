@@ -2,12 +2,19 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { CurrencyInr, MapPin, Sparkle } from "@phosphor-icons/react";
 import PrimaryButton from "@/components/ui/PrimaryButton";
 import Logo from "@/components/ui/Logo";
 import LegalLinks from "@/components/ui/LegalLinks";
 import { useAppState } from "@/lib/store";
 import { isDemoMode } from "@/lib/supabase/client";
 import { OTP_ENABLED } from "@/lib/data/backend";
+
+const POINTERS = [
+  { icon: Sparkle, text: "Talk to baddies" },
+  { icon: CurrencyInr, text: "Very low cost" },
+  { icon: MapPin, text: "Anywhere in India" },
+];
 
 // Photo numbers (public/login/NN.webp) shown in each of the three rows.
 const ROWS = [
@@ -39,12 +46,15 @@ export default function SignInPage() {
 
   return (
     <div className="flex h-[100dvh] flex-col bg-linen-50">
-      <div className="flex shrink-0 justify-center pb-3 pt-[max(20px,env(safe-area-inset-top))]">
+      <div className="flex shrink-0 justify-center pb-2 pt-[max(14px,env(safe-area-inset-top))]">
         <Logo className="h-9 w-auto" />
       </div>
 
       {/* Three rows of faces drifting endlessly, in alternating directions. */}
-      <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-hidden" aria-hidden>
+      <div
+        className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-hidden [mask-image:linear-gradient(to_bottom,black_80%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_80%,transparent_100%)]"
+        aria-hidden
+      >
         {ROWS.map((row, i) => (
           <div key={i} className="min-h-0 flex-1 overflow-hidden">
             <div
@@ -58,7 +68,7 @@ export default function SignInPage() {
                   src={`/login/${String(n).padStart(2, "0")}.webp`}
                   alt=""
                   draggable={false}
-                  className="mr-3 h-full w-auto shrink-0 rounded-2xl object-cover"
+                  className="mr-2.5 h-full w-auto shrink-0 rounded-2xl object-cover"
                 />
               ))}
             </div>
@@ -67,8 +77,18 @@ export default function SignInPage() {
       </div>
 
       {/* Always visible: phone number + Continue. */}
-      <div className="shrink-0 rounded-t-[28px] bg-linen-50 px-6 pb-[max(16px,env(safe-area-inset-bottom))] pt-5 shadow-[0_-12px_32px_-12px_rgba(0,0,0,0.18)]">
-        <h1 className="font-display text-[22px] leading-tight text-dusk-900">Talk to someone who gets it</h1>
+      <div className="relative z-10 -mt-12 shrink-0 bg-linen-50/0 px-6 pb-[max(16px,env(safe-area-inset-bottom))]">
+        <ul className="grid grid-cols-3 gap-2">
+          {POINTERS.map(({ icon: Icon, text }) => (
+            <li
+              key={text}
+              className="flex flex-col items-center gap-1 rounded-xl2 bg-warmth-50 px-1.5 py-2 text-center text-[12px] font-semibold leading-tight text-warmth-700"
+            >
+              <Icon size={18} weight="fill" />
+              {text}
+            </li>
+          ))}
+        </ul>
         <div className="mt-3 flex items-center overflow-hidden rounded-xl2 border border-linen-200 bg-linen-100 focus-within:border-warmth-500">
           <span className="border-r border-linen-200 px-4 py-3.5 text-[15px] text-dusk-700">+91</span>
           <input
@@ -89,7 +109,7 @@ export default function SignInPage() {
             {loading ? "Checking…" : "Continue"}
           </PrimaryButton>
         </div>
-        <div className="[&>nav]:mt-3">
+        <div className="[&>nav]:mt-2 [&>nav]:gap-y-1 [&>nav]:text-[11px]">
           <LegalLinks />
         </div>
       </div>
