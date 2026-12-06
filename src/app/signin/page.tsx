@@ -83,7 +83,7 @@ export default function SignInPage() {
               key={text}
               className="flex flex-col items-center gap-1.5 rounded-xl2 bg-linen-100 px-1.5 py-2.5 text-center text-[12px] font-semibold leading-tight text-black dark:text-white"
             >
-              <Icon size={26} weight="fill" className="text-sage-500" />
+              <Icon size={26} weight="fill" className="text-warmth-500" />
               {text}
             </li>
           ))}
