@@ -48,7 +48,7 @@ export default function SignInPage() {
     <div className="flex h-[100dvh] flex-col bg-linen-50">
       {/* Three rows of faces drifting endlessly, in alternating directions. */}
       <div
-        className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-hidden [mask-image:linear-gradient(to_bottom,black_45%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_45%,transparent_100%)]"
+        className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-hidden"
         aria-hidden
       >
         {ROWS.map((row, i) => (
@@ -73,7 +73,7 @@ export default function SignInPage() {
       </div>
 
       {/* Always visible: phone number + Continue. */}
-      <div className="relative z-10 -mt-24 shrink-0 bg-linen-50/0 px-6 pb-[max(16px,env(safe-area-inset-bottom))]">
+      <div className="relative z-10 -mt-3 shrink-0 rounded-t-[12px] bg-white px-6 pb-[max(16px,env(safe-area-inset-bottom))] pt-4 dark:bg-linen-50">
         <div className="flex justify-center pb-3">
           <Logo className="h-10 w-auto" />
         </div>
