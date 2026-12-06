@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { CurrencyInr, MapPin, Sparkle } from "@phosphor-icons/react";
+import { Coins, CurrencyInr, MapPin, Sparkle } from "@phosphor-icons/react";
 import PrimaryButton from "@/components/ui/PrimaryButton";
 import Logo from "@/components/ui/Logo";
 import LegalLinks from "@/components/ui/LegalLinks";
@@ -15,6 +15,36 @@ const POINTERS = [
   { icon: CurrencyInr, text: "Very low cost" },
   { icon: MapPin, text: "Anywhere in India" },
 ];
+
+// Two messages that swap every few seconds over the photos.
+const ROTATING = [
+  { key: "coins", text: "Get free coins upon signup" },
+  { key: "online", text: "10+ baddies online" },
+];
+
+function RotatingBadge() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setI((n) => (n + 1) % ROTATING.length), 2800);
+    return () => clearInterval(t);
+  }, []);
+  const item = ROTATING[i];
+  return (
+    <div className="pointer-events-none absolute inset-x-0 top-[max(16px,env(safe-area-inset-top))] z-10 flex justify-center">
+      <div
+        key={item.key}
+        className="flex animate-fadeIn items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-[14px] font-semibold text-black shadow-lg"
+      >
+        {item.key === "coins" ? (
+          <Coins size={18} weight="fill" className="text-gold-500" />
+        ) : (
+          <span className="h-2.5 w-2.5 animate-pulseSage rounded-full bg-sage-400" />
+        )}
+        {item.text}
+      </div>
+    </div>
+  );
+}
 
 // Photo numbers (public/login/NN.webp) shown in each of the three rows.
 const ROWS = [
@@ -47,9 +77,13 @@ export default function SignInPage() {
   return (
     <div className="flex h-[100dvh] flex-col bg-linen-50">
       {/* Three rows of faces drifting endlessly, in alternating directions. */}
-      <div className="relative min-h-0 flex-1 overflow-hidden" aria-hidden>
+      <div className="relative min-h-0 flex-1 overflow-hidden">
+        <RotatingBadge />
         {/* Taller than the visible area (1/0.9) and pinned to the bottom, so the top 10% is cropped. */}
-        <div className="absolute inset-x-0 bottom-0 flex h-[111.111%] flex-col gap-2.5">
+        <div
+          aria-hidden
+          className="absolute inset-x-0 bottom-0 flex h-[111.111%] flex-col gap-2.5"
+        >
           {ROWS.map((row, i) => (
             <div key={i} className="min-h-0 flex-1 overflow-hidden">
               <div
