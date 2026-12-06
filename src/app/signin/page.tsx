@@ -47,29 +47,29 @@ export default function SignInPage() {
   return (
     <div className="flex h-[100dvh] flex-col bg-linen-50">
       {/* Three rows of faces drifting endlessly, in alternating directions. */}
-      <div
-        className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-hidden"
-        aria-hidden
-      >
-        {ROWS.map((row, i) => (
-          <div key={i} className="min-h-0 flex-1 overflow-hidden">
-            <div
-              className={`flex h-full w-max ${i % 2 === 0 ? "animate-marqueeLeft" : "animate-marqueeRight"}`}
-              style={{ animationDuration: `${36 + i * 6}s` }}
-            >
-              {[...row, ...row].map((n, k) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  key={k}
-                  src={`/login/${String(n).padStart(2, "0")}.webp`}
-                  alt=""
-                  draggable={false}
-                  className="mr-2.5 h-full w-auto shrink-0 rounded-2xl object-cover"
-                />
-              ))}
+      <div className="relative min-h-0 flex-1 overflow-hidden" aria-hidden>
+        {/* Taller than the visible area (1/0.9) and pinned to the bottom, so the top 10% is cropped. */}
+        <div className="absolute inset-x-0 bottom-0 flex h-[111.111%] flex-col gap-2.5">
+          {ROWS.map((row, i) => (
+            <div key={i} className="min-h-0 flex-1 overflow-hidden">
+              <div
+                className={`flex h-full w-max ${i % 2 === 0 ? "animate-marqueeLeft" : "animate-marqueeRight"}`}
+                style={{ animationDuration: `${36 + i * 6}s` }}
+              >
+                {[...row, ...row].map((n, k) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    key={k}
+                    src={`/login/${String(n).padStart(2, "0")}.webp`}
+                    alt=""
+                    draggable={false}
+                    className="mr-2.5 h-full w-auto shrink-0 rounded-2xl object-cover"
+                  />
+                ))}
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
 
       {/* Always visible: phone number + Continue. */}
@@ -89,7 +89,9 @@ export default function SignInPage() {
           ))}
         </ul>
         <div className="mt-3 flex items-center overflow-hidden rounded-xl2 border border-linen-200 bg-linen-100 focus-within:border-warmth-500">
-          <span className="border-r border-linen-200 px-4 py-3.5 text-[15px] text-dusk-700">+91</span>
+          <span className="border-r border-linen-200 px-4 py-3.5 text-[15px] text-dusk-700">
+            +91
+          </span>
           <input
             value={phone}
             onChange={(e) => {
@@ -104,7 +106,10 @@ export default function SignInPage() {
         </div>
         {error && <p className="mt-2 text-[13px] text-warmth-600">{error}</p>}
         <div className="mt-3">
-          <PrimaryButton onClick={handleContinue} disabled={phone.length < 10 || loading}>
+          <PrimaryButton
+            onClick={handleContinue}
+            disabled={phone.length < 10 || loading}
+          >
             {loading ? "Checking…" : "Continue"}
           </PrimaryButton>
         </div>
