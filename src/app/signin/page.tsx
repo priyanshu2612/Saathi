@@ -46,13 +46,9 @@ export default function SignInPage() {
 
   return (
     <div className="flex h-[100dvh] flex-col bg-linen-50">
-      <div className="flex shrink-0 justify-center pb-2 pt-[max(14px,env(safe-area-inset-top))]">
-        <Logo className="h-9 w-auto" />
-      </div>
-
       {/* Three rows of faces drifting endlessly, in alternating directions. */}
       <div
-        className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-hidden [mask-image:linear-gradient(to_bottom,black_80%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_80%,transparent_100%)]"
+        className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-hidden [mask-image:linear-gradient(to_bottom,black_45%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_45%,transparent_100%)]"
         aria-hidden
       >
         {ROWS.map((row, i) => (
@@ -77,14 +73,17 @@ export default function SignInPage() {
       </div>
 
       {/* Always visible: phone number + Continue. */}
-      <div className="relative z-10 -mt-12 shrink-0 bg-linen-50/0 px-6 pb-[max(16px,env(safe-area-inset-bottom))]">
+      <div className="relative z-10 -mt-24 shrink-0 bg-linen-50/0 px-6 pb-[max(16px,env(safe-area-inset-bottom))]">
+        <div className="flex justify-center pb-3">
+          <Logo className="h-10 w-auto" />
+        </div>
         <ul className="grid grid-cols-3 gap-2">
           {POINTERS.map(({ icon: Icon, text }) => (
             <li
               key={text}
-              className="flex flex-col items-center gap-1 rounded-xl2 bg-warmth-50 px-1.5 py-2 text-center text-[12px] font-semibold leading-tight text-warmth-700"
+              className="flex flex-col items-center gap-1.5 rounded-xl2 bg-linen-100 px-1.5 py-2.5 text-center text-[12px] font-semibold leading-tight text-black dark:text-white"
             >
-              <Icon size={18} weight="fill" />
+              <Icon size={26} weight="fill" className="text-sage-500" />
               {text}
             </li>
           ))}
