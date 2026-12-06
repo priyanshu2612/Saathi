@@ -97,7 +97,7 @@ export default function PinPage() {
   const cta = step === "create" ? "Continue" : step === "confirm" ? "Create account" : "Sign in";
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-[100dvh] flex-col">
       <ScreenHeader onBack={handleBack} />
       <div className="flex flex-1 flex-col px-6 pt-6">
         <h1 className="font-display text-[26px] leading-tight text-dusk-900">{heading}</h1>
@@ -128,7 +128,7 @@ export default function PinPage() {
         {error && <p className="mt-3 text-center text-[13px] text-warmth-600">{error}</p>}
       </div>
 
-      <div className="px-6 pb-[max(20px,env(safe-area-inset-bottom))] pt-3">
+      <div className="sticky bottom-0 z-10 bg-linen-50 px-6 pb-[max(20px,env(safe-area-inset-bottom))] pt-3">
         <PrimaryButton onClick={handleSubmit} disabled={digits.some((d) => !d) || submitting}>
           {submitting ? "Please wait…" : cta}
         </PrimaryButton>

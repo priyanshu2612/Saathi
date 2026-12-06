@@ -93,7 +93,7 @@ export default function OtpPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-[100dvh] flex-col">
       <ScreenHeader onBack={() => router.push("/signin")} />
       <div className="flex flex-1 flex-col px-6 pt-6">
         <h1 className="font-display text-[26px] leading-tight text-dusk-900">Verify your number</h1>
@@ -134,7 +134,7 @@ export default function OtpPage() {
         </div>
       </div>
 
-      <div className="px-6 pb-[max(20px,env(safe-area-inset-bottom))] pt-3">
+      <div className="sticky bottom-0 z-10 bg-linen-50 px-6 pb-[max(20px,env(safe-area-inset-bottom))] pt-3">
         <PrimaryButton onClick={handleVerify} disabled={digits.some((d) => !d) || verifying}>
           {verifying ? "Verifying…" : "Verify"}
         </PrimaryButton>

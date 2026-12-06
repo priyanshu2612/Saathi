@@ -32,7 +32,7 @@ export default function SignInPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col px-6 pt-16 pb-8">
+    <div className="flex min-h-[100dvh] flex-col px-6 pt-16">
       <Logo className="h-9 w-auto" />
       <p className="mt-1 text-[14px] text-dusk-400">Talk to a trained, verified listener.</p>
 
@@ -58,7 +58,7 @@ export default function SignInPage() {
         {error && <p className="mt-2 text-[13px] text-warmth-600">{error}</p>}
       </div>
 
-      <div className="mt-auto pt-10">
+      <div className="sticky bottom-0 z-10 -mx-6 mt-auto bg-linen-50 px-6 pb-8 pt-10">
         <PrimaryButton onClick={handleContinue} disabled={phone.length < 10 || loading}>
           {loading ? "Checking…" : "Continue"}
         </PrimaryButton>
