@@ -1,5 +1,5 @@
 // Saathi stats: online-time heartbeat, daily dashboard and leaderboard.
-//   { action: "heartbeat", mentorId }                 -> { onlineSeconds }
+//   { action: "heartbeat", mentorId, active? }        -> { onlineSeconds }  (active=false: background, keeps online without counting time)
 //   { action: "dashboard", mentorId, date? }          -> { date, received, rejected, talkSeconds, onlineSeconds }
 //   { action: "leaderboard", mentorId }               -> { entries, me }
 // Days are India (IST) calendar days, "YYYY-MM-DD".
@@ -20,7 +20,7 @@ Deno.serve(async (req) => {
   const preflight = handleCors(req);
   if (preflight) return preflight;
 
-  const { action, mentorId, date } = await req.json().catch(() => ({}));
+  const { action, mentorId, date, active: active_ } = await req.json().catch(() => ({}));
   if (!["heartbeat", "dashboard", "leaderboard"].includes(action) || !mentorId) {
     return json({ error: "action and mentorId are required." }, { status: 400 });
   }
@@ -41,22 +41,52 @@ Deno.serve(async (req) => {
   if (!mentor) return json({ error: "Saathi not found." }, { status: 404 });
 
   if (action === "heartbeat") {
+    // active=false: the Saathi is online but the app is in the background.
+    // That keeps them showing as online without adding to their online time.
+    const active = active_ !== false;
     const { data: row } = await supabase
       .from("mentor_online_time")
-      .select("seconds, last_beat")
+      .select("seconds, last_beat, last_seen")
       .eq("mentor_id", mentorId)
       .eq("day", today)
       .maybeSingle();
 
+    const nowIso = new Date(nowMs).toISOString();
+
+    if (!active) {
+      if (row) {
+        await supabase
+          .from("mentor_online_time")
+          .update({ last_seen: nowIso })
+          .eq("mentor_id", mentorId)
+          .eq("day", today);
+        return json({ onlineSeconds: row.seconds });
+      }
+      // First beat of the day happens to be a background one: start the row
+      // with an old last_beat so the next visible beat doesn't count the gap.
+      await supabase.from("mentor_online_time").insert({
+        mentor_id: mentorId,
+        day: today,
+        seconds: 0,
+        last_beat: new Date(nowMs - 10 * 60 * 1000).toISOString(),
+        last_seen: nowIso,
+      });
+      return json({ onlineSeconds: 0 });
+    }
+
     const gap = row ? (nowMs - new Date(row.last_beat).getTime()) / 1000 : 0;
-    const add = row && gap > 0 && gap <= MAX_GAP_SECONDS ? Math.round(gap) : 0;
+    // Background beats in between mean the Saathi wasn't looking at the app.
+    const hadBackground =
+      row?.last_seen && new Date(row.last_seen).getTime() - new Date(row.last_beat).getTime() > 5000;
+    const add = row && !hadBackground && gap > 0 && gap <= MAX_GAP_SECONDS ? Math.round(gap) : 0;
     const seconds = (row?.seconds ?? 0) + add;
 
     await supabase.from("mentor_online_time").upsert({
       mentor_id: mentorId,
       day: today,
       seconds,
-      last_beat: new Date(nowMs).toISOString(),
+      last_beat: nowIso,
+      last_seen: nowIso,
     });
     return json({ onlineSeconds: seconds });
   }

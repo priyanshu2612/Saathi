@@ -1,6 +1,7 @@
 "use client";
 
 import { SAATHI_APP_DOWN } from "@/lib/business";
+import { startTicker } from "@/lib/ticker";
 import { resetOfferPopup } from "@/lib/offerPopup";
 import { generateSeekerUsername } from "@/lib/seekerNames";
 
@@ -268,13 +269,15 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     if (SAATHI_APP_DOWN || isDemoMode || !hydrated || !state.mentorOnline) return;
     const mentorId = getMentorId();
     if (!mentorId) return;
-    const beat = () => mentorHeartbeat(mentorId).catch(() => {});
+    // Online TIME only counts while the Saathi is looking at the app; in the
+    // background the beat just keeps them showing as online.
+    const beat = () => mentorHeartbeat(mentorId, document.visibilityState === "visible").catch(() => {});
     // The screen can say "online" (saved on this device) while the server flag
     // is still off, e.g. after signing in again or a failed toggle. Re-assert it
     // so Seekers see the Saathi as online.
     setMentorOnlineRemote(mentorId, true).catch(() => {});
     beat();
-    const timer = setInterval(beat, 30_000);
+    const stopBeat = startTicker(beat, 30_000);
     // Phones pause timers in the background; if the server took this Saathi
     // offline meanwhile, put them back as soon as they return to the app.
     const onVisible = () => {
@@ -284,7 +287,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     };
     document.addEventListener("visibilitychange", onVisible);
     return () => {
-      clearInterval(timer);
+      stopBeat();
       document.removeEventListener("visibilitychange", onVisible);
     };
   }, [hydrated, state.mentorOnline]);

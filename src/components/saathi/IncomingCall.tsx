@@ -8,6 +8,7 @@ import { SAATHI_APP_DOWN } from "@/lib/business";
 import { isDemoMode } from "@/lib/supabase/client";
 import { getMentorId, IncomingCall, pollIncomingCalls, respondToCall } from "@/lib/data/backend";
 import { useRingtone } from "@/lib/useRingtone";
+import { startTicker } from "@/lib/ticker";
 import { useChatInbox } from "@/lib/useChatInbox";
 import { seekerAvatarUrl } from "@/lib/format";
 
@@ -41,11 +42,12 @@ export default function SaathiIncomingCall() {
         })
         .catch(() => {});
     tick();
-    const poll = setInterval(tick, 2000);
+    // A worker-backed timer keeps polling at full speed while the tab is hidden.
+    const stopPoll = startTicker(tick, 2000);
     const clock = setInterval(() => setNow(Date.now()), 1000);
     return () => {
       cancelled = true;
-      clearInterval(poll);
+      stopPoll();
       clearInterval(clock);
     };
   }, [active]);

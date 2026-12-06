@@ -103,7 +103,10 @@ export function DailyTargetCard({ online }: { online: boolean }) {
   useEffect(() => setExtra(0), [serverSeconds]);
   useEffect(() => {
     if (!online) return;
-    const t = setInterval(() => setExtra((e) => Math.min(e + 1, 30)), 1000);
+    const t = setInterval(() => {
+      // The clock only runs while the Saathi is looking at the app.
+      if (document.visibilityState === "visible") setExtra((e) => Math.min(e + 1, 30));
+    }, 1000);
     return () => clearInterval(t);
   }, [online]);
 

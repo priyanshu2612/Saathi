@@ -494,8 +494,9 @@ export interface LeaderboardEntry {
   isMe: boolean;
 }
 
-export async function mentorHeartbeat(mentorId: string): Promise<number> {
-  const res = await invoke<{ onlineSeconds: number }>("mentor_stats", { action: "heartbeat", mentorId });
+/** `active` = the Saathi is looking at the app. Background beats only keep them online. */
+export async function mentorHeartbeat(mentorId: string, active = true): Promise<number> {
+  const res = await invoke<{ onlineSeconds: number }>("mentor_stats", { action: "heartbeat", mentorId, active });
   return res.onlineSeconds;
 }
 

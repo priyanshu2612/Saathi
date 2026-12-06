@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { startTicker } from "./ticker";
 
 let sharedCtx: AudioContext | null = null;
 
@@ -55,13 +56,22 @@ export function useRingtone(active: boolean, label = "Incoming call") {
     const originalTitle = document.title;
     let flash = false;
 
+    let notification: Notification | null = null;
     if (
       typeof Notification !== "undefined" &&
       Notification.permission === "granted" &&
       document.hidden
     ) {
       try {
-        new Notification("Sukoon", { body: label, tag: "sukoon-incoming-call" });
+        notification = new Notification("Sukoon", {
+          body: label,
+          tag: "sukoon-incoming-call",
+          requireInteraction: true,
+        });
+        notification.onclick = () => {
+          window.focus();
+          notification?.close();
+        };
       } catch {
         /* some mobile browsers only allow notifications via a service worker */
       }
@@ -76,9 +86,10 @@ export function useRingtone(active: boolean, label = "Incoming call") {
       document.title = flash ? `📞 ${label}` : originalTitle;
     };
     ring();
-    const timer = setInterval(ring, 2000);
+    const stop = startTicker(ring, 2000);
     return () => {
-      clearInterval(timer);
+      stop();
+      notification?.close();
       document.title = originalTitle;
       navigator.vibrate?.(0);
     };
