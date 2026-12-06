@@ -1,6 +1,7 @@
 "use client";
 
 import { SAATHI_APP_DOWN } from "@/lib/business";
+import { resetOfferPopup } from "@/lib/offerPopup";
 
 import {
   createContext,
@@ -406,6 +407,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
           setSeekerId(account.userId);
           applyAccount(account);
         }
+        resetOfferPopup();
         return { ok: true };
       } catch (err) {
         return { ok: false, error: err instanceof Error ? err.message : "Could not sign you in." };

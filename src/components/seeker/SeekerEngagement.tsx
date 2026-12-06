@@ -6,6 +6,7 @@ import { Phone, PhoneDisconnect, Timer } from "@phosphor-icons/react";
 import { useAppState } from "@/lib/store";
 import { Mentor } from "@/lib/types";
 import { markWelcomeCallDone, readWelcomeCall } from "@/lib/welcomeCall";
+import OfferPopup from "./OfferPopup";
 import { formatCountdown, useRechargeOffer } from "@/lib/useRechargeOffer";
 
 // Seeker screens where nudges may appear. Calls, chats, sign-in and all the
@@ -27,6 +28,7 @@ export default function SeekerEngagement() {
   return (
     <>
       <WelcomeCall pathname={pathname} />
+      {pathname.startsWith("/home") && <OfferPopup />}
       {matches(pathname, FAB_PREFIXES) && <RechargeFab pathname={pathname} />}
     </>
   );
