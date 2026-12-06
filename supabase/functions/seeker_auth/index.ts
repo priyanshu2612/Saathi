@@ -34,6 +34,12 @@ type AccountRow = {
   locked_until: string | null;
 };
 
+const NAMES = ["Aarav", "Vivaan", "Aditya", "Arjun", "Rohan", "Kabir", "Ishaan", "Karan", "Rahul", "Nikhil", "Siddharth", "Varun", "Yash", "Dev", "Harsh", "Manav", "Tushar", "Ayaan", "Reyansh", "Krish", "Dhruv", "Rishi", "Aman", "Ankit", "Deepak", "Gaurav", "Sahil", "Vikram", "Akash", "Pranav", "Kunal", "Mohit", "Rajat", "Sumit", "Naveen", "Abhishek", "Tejas", "Lakshya", "Ritika", "Shreya", "Naina", "Pallavi", "Sakshi", "Nisha", "Komal", "Anjali", "Bhavna", "Kriti", "Muskan", "Palak", "Radhika", "Swati", "Trisha", "Vani", "Zoya", "Ira", "Anvi", "Myra"];
+// Indian first name + 3 digits, e.g. Aarav482.
+function generateUsername(): string {
+  return `${NAMES[Math.floor(Math.random() * NAMES.length)]}${Math.floor(100 + Math.random() * 900)}`;
+}
+
 function publicAccount(row: Pick<AccountRow, "user_id" | "phone" | "username" | "age">) {
   return { userId: row.user_id, phone: row.phone, username: row.username, age: row.age };
 }
@@ -162,7 +168,7 @@ Deno.serve(async (req) => {
     // Username is generated; retry on the (unlikely) unique-constraint clash.
     let inserted: AccountRow | null = null;
     for (let i = 0; i < 5 && !inserted; i++) {
-      username = `Seeker${Math.floor(1000 + Math.random() * 9000)}`;
+      username = generateUsername();
       const { data, error } = await supabase
         .from("seeker_accounts")
         .insert({ user_id: userId, phone, pin_hash: pinHash, pin_salt: salt, username })

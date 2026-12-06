@@ -2,6 +2,7 @@
 
 import { SAATHI_APP_DOWN } from "@/lib/business";
 import { resetOfferPopup } from "@/lib/offerPopup";
+import { generateSeekerUsername } from "@/lib/seekerNames";
 
 import {
   createContext,
@@ -373,7 +374,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         if (isDemoMode) {
           const accounts = readDemoAccounts();
           if (accounts[phone]) return { ok: false, error: "An account with this number already exists." };
-          const username = `Seeker${Math.floor(1000 + Math.random() * 9000)}`;
+          const username = generateSeekerUsername();
           accounts[phone] = { pin, username };
           window.localStorage.setItem(DEMO_ACCOUNTS_KEY, JSON.stringify(accounts));
           applyAccount({ phone, username, age: null });

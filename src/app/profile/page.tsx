@@ -7,13 +7,10 @@ import {
   ShieldCheck,
   FileText,
   TrashSimple,
-  Question,
   MoonStars,
   SignOut,
   CaretRight,
-  HandHeart,
 } from "@phosphor-icons/react";
-import SupportRow from "@/components/ui/SupportRow";
 import BottomNav from "@/components/ui/BottomNav";
 import { useAppState } from "@/lib/store";
 import { useTheme } from "@/lib/theme";
@@ -190,36 +187,6 @@ export default function ProfilePage() {
                 </button>
               }
             />
-          </div>
-        </div>
-
-        <div className="mt-6">
-          <SectionLabel>Earn with us</SectionLabel>
-          <div className="overflow-hidden rounded-xl3 border border-linen-200/60 bg-card">
-            <Row
-              icon={HandHeart}
-              iconBg="bg-warmth-50"
-              iconColor="text-warmth-500"
-              title="Become a Saathi"
-              subtitle="Earn by listening — apply in 2 minutes"
-              onClick={() => router.push("/saathi")}
-            />
-          </div>
-        </div>
-
-        <div className="mt-6">
-          <SectionLabel>Support</SectionLabel>
-          <div className="overflow-hidden rounded-xl3 border border-linen-200/60 bg-card">
-            <Row
-              icon={Question}
-              iconBg="bg-pink-50 dark:bg-pink-400/10"
-              iconColor="text-pink-500"
-              title="Help Center"
-              subtitle="FAQs and guides"
-            />
-          </div>
-          <div className="mt-3">
-            <SupportRow />
           </div>
         </div>
 

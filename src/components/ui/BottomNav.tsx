@@ -2,14 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { House, ClockCounterClockwise, Wallet, UserCircle, HandHeart } from "@phosphor-icons/react";
+import { House, ClockCounterClockwise, Wallet, UserCircle } from "@phosphor-icons/react";
 
 const ITEMS = [
   { href: "/home", label: "Home", icon: House },
   { href: "/history", label: "History", icon: ClockCounterClockwise },
   { href: "/wallet", label: "Wallet", icon: Wallet },
   { href: "/profile", label: "Profile", icon: UserCircle },
-  { href: "/partner", label: "Mentor", icon: HandHeart },
 ];
 
 export default function BottomNav() {
